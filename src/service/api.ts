@@ -1,4 +1,4 @@
-const BASE_URL = "http://localhost:5000/api";
+const BASE_URL = "https://mediqueue-production-e4212a8b.up.railway.app/api";
 const TOKEN_KEY = "mediqueue:token";
 
 export function getToken(): string | null {
