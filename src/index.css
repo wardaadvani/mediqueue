@@ -1,0 +1,311 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* ------------------------------------------------------------------
+   MediQueue design tokens (white + light-blue + teal theme)
+------------------------------------------------------------------- */
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* Text */
+  --color-mq-navy: #0b2545;
+  --color-mq-charcoal: #334155;
+  --color-mq-muted: #64748b;
+
+  /* Accents */
+  --color-mq-teal: #0fb5a6;
+  --color-mq-teal-dark: #0d9488;
+  --color-mq-turquoise: #2dd4bf;
+  --color-mq-sky: #38bdf8;
+  --color-mq-sky-dark: #0284c7;
+
+  /* Surfaces */
+  --color-mq-card: #f0f8ff;
+  --color-mq-card-soft: #f6fbff;
+  --color-mq-hover: #e6f4fa;
+  --color-mq-teal-soft: #e0f7f4;
+  --color-mq-border: #d6e8f5;
+
+  /* Status colours */
+  --color-mq-success: #10b981;
+  --color-mq-success-soft: #d1fae5;
+  --color-mq-warning: #f59e0b;
+  --color-mq-warning-soft: #fef3c7;
+  --color-mq-danger: #ef4444;
+  --color-mq-danger-soft: #fee2e2;
+  --color-mq-info: #3b82f6;
+  --color-mq-info-soft: #dbeafe;
+
+  /* Shadows */
+  --shadow-mq-card: 0 4px 18px rgba(14, 116, 144, 0.08);
+  --shadow-mq-soft: 0 2px 8px rgba(14, 116, 144, 0.06);
+  --shadow-mq-pop: 0 12px 40px rgba(11, 37, 69, 0.18);
+}
+
+/* ------------------------------------------------------------------
+   shadcn-compatible variables (keeps existing components/ui working)
+------------------------------------------------------------------- */
+:root {
+  --radius: 0.75rem;
+
+  --background: #ffffff;
+  --foreground: #0b2545;
+  --card: #f0f8ff;
+  --card-foreground: #0b2545;
+  --popover: #ffffff;
+  --popover-foreground: #0b2545;
+  --primary: #0fb5a6;
+  --primary-foreground: #ffffff;
+  --secondary: #e6f4fa;
+  --secondary-foreground: #0b2545;
+  --muted: #f6fbff;
+  --muted-foreground: #64748b;
+  --accent: #e0f7f4;
+  --accent-foreground: #0b2545;
+  --destructive: #ef4444;
+  --border: #d6e8f5;
+  --input: #d6e8f5;
+  --ring: #2dd4bf;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+/* ------------------------------------------------------------------
+   Base styles
+------------------------------------------------------------------- */
+@layer base {
+  * {
+    border-color: var(--color-mq-border);
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    height: 100%;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-color: #ffffff;
+    color: var(--color-mq-navy);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--color-mq-navy);
+    letter-spacing: -0.01em;
+  }
+
+  button {
+    font-family: inherit;
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-mq-turquoise);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--color-mq-teal-soft);
+    color: var(--color-mq-navy);
+  }
+}
+
+/* ------------------------------------------------------------------
+   Scrollbars
+------------------------------------------------------------------- */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #b9d9ec transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: #b9d9ec;
+  border-radius: 999px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: #8fc3de;
+}
+
+/* ------------------------------------------------------------------
+   Shared animations
+------------------------------------------------------------------- */
+@keyframes mq-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes mq-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes mq-scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes mq-slide-in-left {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes mq-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes mq-pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(0.8);
+  }
+}
+
+.mq-fade-in {
+  animation: mq-fade-in 0.35s ease both;
+}
+
+.mq-fade-up {
+  animation: mq-fade-up 0.45s ease both;
+}
+
+.mq-scale-in {
+  animation: mq-scale-in 0.2s ease both;
+}
+
+.mq-slide-in-left {
+  animation: mq-slide-in-left 0.25s ease both;
+}
+
+.mq-spin {
+  animation: mq-spin 0.9s linear infinite;
+}
+
+.mq-pulse-dot {
+  animation: mq-pulse-dot 1.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+/* Splash screen animations */
+@keyframes mq-logo-in {
+  0% { opacity: 0; transform: scale(0.6); }
+  60% { opacity: 1; transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+@keyframes mq-pulse-ring {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(15, 181, 166, 0.35); }
+  50% { box-shadow: 0 0 0 18px rgba(15, 181, 166, 0); }
+}
+@keyframes mq-text-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes mq-load {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+.splash-logo {
+  animation: mq-logo-in 0.7s ease-out both, mq-pulse-ring 1.6s ease-in-out 0.7s infinite;
+}
+.splash-text {
+  animation: mq-text-in 0.6s ease-out 0.4s both;
+}
+.splash-bar {
+  animation: mq-load 2s ease-in-out forwards;
+}
